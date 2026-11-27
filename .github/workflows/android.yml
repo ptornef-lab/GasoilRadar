@@ -22,9 +22,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Instalar Android SDK 35
+      - name: Comprobar Android SDK
         run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          ls "$ANDROID_HOME/platforms"
+          ls "$ANDROID_HOME/build-tools"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
